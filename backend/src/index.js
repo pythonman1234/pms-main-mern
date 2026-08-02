@@ -16,6 +16,11 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/pms";
+const IS_PROD = process.env.NODE_ENV === "production";
+
+// Render sits behind a proxy; Express needs this to trust the
+// X-Forwarded-Proto header, otherwise secure cookies never get set.
+app.set("trust proxy", 1);
 
 app.use(
   cors({
@@ -40,8 +45,10 @@ app.use(
     cookie: {
       httpOnly: true,
       maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
-      sameSite: "lax",
-      secure: false, // set true when served over HTTPS in production
+      // Frontend (Vercel) and backend (Render) are different domains,
+      // so cross-site cookies need SameSite=None + Secure in production.
+      sameSite: IS_PROD ? "none" : "lax",
+      secure: IS_PROD,
     },
   }),
 );
