@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* -------------------------------------------------------------------- */
+/* Shared animations: renewal badges, note cards, drag-and-drop, dropdowns */
+/* -------------------------------------------------------------------- */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.2s ease-out both;
+}
+
+/* Note cards: fade in + slide up on mount, gentle lift on hover */
+.note-card {
+  animation: fade-in-up 0.3s ease-out both;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.15);
+}
+
+/* Expand/collapse for note descriptions */
+.note-card-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.note-card-body.is-open {
+  grid-template-rows: 1fr;
+}
+
+.note-card-body > div {
+  overflow: hidden;
+}
+
+/* Drag-and-drop: the item currently being dragged */
+.dnd-dragging {
+  opacity: 0.5;
+}
+
+/* Sortable list items animate smoothly into their new slot */
+.dnd-sortable-item {
+  transition: transform 200ms ease, box-shadow 150ms ease;
+}
